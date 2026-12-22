@@ -66,10 +66,10 @@ header{
 
 .header-inner{
   max-width:1080px;margin:0 auto;padding:0 24px;
-  display:flex;align-items:center;justify-content:space-between;height:130px;
+  display:flex;align-items:center;justify-content:space-between;height:110px;
 }
 
-.logo img{height:120px;width:auto;border-radius:50px;padding:4px 14px}
+.logo img{height:100px;width:auto;border-radius:16px;padding:0;object-fit:contain}
 
 nav{display:flex;align-items:center;gap:28px}
 nav a{font-size:.82rem;font-weight:400;letter-spacing:.03em;color:var(--tan);transition:color .25s}
@@ -359,6 +359,38 @@ footer .footer-tagline{font-size:.88rem;color:var(--tan);font-family:'Cormorant 
 /* map embed */
 .map-embed{margin-top:28px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid rgba(232,224,212,.08)}
 .map-embed iframe{width:100%;height:280px;border:0}
+
+/* legal modals */
+.legal-modal-overlay{
+  display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:24px;
+}
+.legal-modal-overlay.active{display:flex}
+.legal-modal{
+  background:var(--cream-page);border-radius:var(--radius-lg);max-width:700px;width:100%;
+  max-height:85vh;overflow-y:auto;padding:48px 40px;position:relative;
+}
+.legal-modal h2{font-size:1.6rem;color:var(--charcoal);margin-bottom:6px}
+.legal-modal .legal-date{font-size:.78rem;color:var(--text-lt);margin-bottom:24px}
+.legal-modal h3{font-size:1.1rem;color:var(--charcoal);margin-top:24px;margin-bottom:8px}
+.legal-modal p{font-size:.88rem;color:var(--text);line-height:1.85;margin-bottom:12px}
+.legal-modal ul{padding-left:20px;margin-bottom:12px}
+.legal-modal ul li{font-size:.88rem;color:var(--text);line-height:1.85;margin-bottom:4px}
+.legal-close{
+  position:absolute;top:16px;right:20px;width:36px;height:36px;
+  border-radius:50%;border:none;background:var(--cream);cursor:pointer;
+  font-size:1.2rem;color:var(--charcoal);display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.legal-close:hover{background:var(--caramel);color:var(--white)}
+footer .footer-legal{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+footer .footer-legal a{font-size:.72rem;color:rgba(232,224,212,.4);cursor:pointer;transition:color .2s}
+footer .footer-legal a:hover{color:var(--cream)}
+
+@media(max-width:600px){
+  .legal-modal{padding:32px 20px}
+}
 </style>
 </head>
 <body>
@@ -380,6 +412,7 @@ footer .footer-tagline{font-size:.88rem;color:var(--tan);font-family:'Cormorant 
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#process">What to Expect</a>
+      <a href="abide-audiology-blog.html">Blog</a>
       <a href="#faq">FAQ</a>
       <a href="#contact" class="nav-cta">Schedule a Visit</a>
     </nav>
@@ -686,9 +719,122 @@ footer .footer-tagline{font-size:.88rem;color:var(--tan);font-family:'Cormorant 
         <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
       </div>
       <p>&copy; 2026 Abide Audiology &middot; All Rights Reserved</p>
+      <div class="footer-legal">
+        <a onclick="document.getElementById('modal-privacy').classList.add('active')">Privacy Policy</a>
+        <a onclick="document.getElementById('modal-terms').classList.add('active')">Terms &amp; Conditions</a>
+        <a onclick="document.getElementById('modal-sms').classList.add('active')">SMS Terms of Use</a>
+      </div>
     </div>
   </div>
 </footer>
+
+<!-- LEGAL MODALS -->
+
+<!-- Privacy Policy -->
+<div class="legal-modal-overlay" id="modal-privacy">
+  <div class="legal-modal">
+    <button class="legal-close" onclick="this.closest('.legal-modal-overlay').classList.remove('active')">&times;</button>
+    <h2>Privacy Policy</h2>
+    <p class="legal-date">Effective Date: 07/04/2026 &middot; Last Updated: 08/09/2026</p>
+    <p>Abide Audiology, LLC ("Abide Audiology," "we," "us," or "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard information when you visit our website (AbideAudiologySD.com) or interact with us as a patient.</p>
+    <h3>1. Information We Collect</h3>
+    <p>We may collect the following types of information:</p>
+    <ul>
+      <li>Contact information you provide, such as your name, phone number, email address, and mailing address (e.g., through our contact form or scheduling requests)</li>
+      <li>Health information you share with us as a patient, including intake forms, case history, and hearing evaluation results</li>
+      <li>Website usage data, such as pages visited or device/browser type, which may be collected automatically through standard website analytics tools</li>
+    </ul>
+    <p>We do not sell, rent, or trade your personal or health information to third parties for marketing purposes.</p>
+    <h3>2. How We Use Your Information</h3>
+    <p>We use the information we collect to:</p>
+    <ul>
+      <li>Schedule and provide audiology services</li>
+      <li>Communicate with you about appointments, hearing aids, and your care</li>
+      <li>Process payments for services rendered</li>
+      <li>Improve our website and patient experience</li>
+      <li>Comply with legal and regulatory requirements</li>
+    </ul>
+    <h3>3. Protected Health Information (HIPAA)</h3>
+    <p>Abide Audiology is a HIPAA-covered entity. Any health information you share with us as a patient is protected under the Health Insurance Portability and Accountability Act (HIPAA). Our full Notice of Privacy Practices, which describes in detail how your protected health information (PHI) may be used and disclosed and how you can access it, is available at our office upon request.</p>
+    <p>By becoming a patient of Abide Audiology, you acknowledge that you have been given the opportunity to review our Notice of Privacy Practices.</p>
+    <h3>4. Third-Party Service Providers</h3>
+    <p>We may use third-party services to help operate our practice, such as scheduling software, secure payment processors, and email communication tools. These providers may have access to limited information necessary to perform their function and are expected to handle it in a manner consistent with applicable privacy laws, including HIPAA where applicable (covered under Business Associate Agreements where required).</p>
+    <h3>5. Cookies and Website Analytics</h3>
+    <p>Our website may use basic analytics tools (such as Google Analytics) to understand how visitors use our site. This data is generally anonymous and used only to improve the website experience. We do not use this data to make decisions about your care.</p>
+    <h3>6. Your Rights</h3>
+    <p>As a patient, you have the right to:</p>
+    <ul>
+      <li>Request access to your health records</li>
+      <li>Request corrections to your health information</li>
+      <li>Request a copy of our Notice of Privacy Practices</li>
+      <li>Ask questions about how your information is used</li>
+    </ul>
+    <p>To exercise any of these rights, contact us using the information below.</p>
+    <h3>7. Data Security</h3>
+    <p>We take reasonable administrative, technical, and physical safeguards to protect your personal and health information from unauthorized access, use, or disclosure.</p>
+    <h3>8. Changes to This Policy</h3>
+    <p>We may update this Privacy Policy from time to time. The "Last Updated" date at the top of this page reflects the most recent revision.</p>
+    <h3>9. Contact Us</h3>
+    <p>Abide Audiology, LLC<br>321 3rd Ave S, Clear Lake, SD 57226<br>605-432-8016<br>hello@abideaudiologysd.com</p>
+  </div>
+</div>
+
+<!-- Terms & Conditions -->
+<div class="legal-modal-overlay" id="modal-terms">
+  <div class="legal-modal">
+    <button class="legal-close" onclick="this.closest('.legal-modal-overlay').classList.remove('active')">&times;</button>
+    <h2>Terms &amp; Conditions</h2>
+    <p class="legal-date">Effective Date: 07/04/2026 &middot; Last Updated: 08/09/2026</p>
+    <p>Welcome to AbideAudiologySD.com. By accessing or using this website, or by becoming a patient of Abide Audiology, LLC, you agree to the following terms.</p>
+    <h3>1. About Our Practice</h3>
+    <p>Abide Audiology, LLC is a private-pay audiology practice. We do not bill insurance directly, with the exception of Medicare. Patients are responsible for payment at the time services are rendered. Upon request, we can provide a superbill that you may submit to your insurance provider for possible reimbursement, in accordance with your individual plan's out-of-network benefits. Reimbursement is not guaranteed and is determined solely by your insurance provider.</p>
+    <h3>2. Website Content</h3>
+    <p>The content on this website — including text, descriptions of services, and pricing information — is provided for general informational purposes only. It is not intended as, and should not be used as a substitute for, individualized medical or audiological advice. Please schedule an appointment for an evaluation specific to your needs.</p>
+    <h3>3. Appointments, Cancellations, and No-Shows</h3>
+    <p>Appointments may be scheduled by phone, email, or through our website. We request at least 24 hours' notice for cancellations or rescheduling.</p>
+    <h3>4. Payment Terms</h3>
+    <p>Payment is due at the time services are provided unless other arrangements have been made in advance. We accept the following payment methods: cash, check, credit/debit card, HSA/FSA cards. Pricing for services and hearing aid packages is available upon request and is subject to change. Quotes given in writing are valid for 6 months.</p>
+    <h3>5. Hearing Aid Sales and Returns</h3>
+    <p>Abide Audiology, LLC offers a 75 day trial period. If hearing aid(s) are returned within the 75 days, patient is subject to a 10% from purchase price return fee. This includes time spent for services and restocking fee.</p>
+    <h3>6. Limitation of Liability</h3>
+    <p>While we are committed to providing high-quality audiological care, use of this website and our services is at your own discretion. Abide Audiology, LLC is not liable for indirect, incidental, or consequential damages arising from use of this website or reliance on its general content. This does not limit any rights or protections you have under applicable law related to the professional care you receive from us as a patient.</p>
+    <h3>7. Intellectual Property</h3>
+    <p>All content on this website, including text, graphics, and branding, is the property of Abide Audiology, LLC and may not be reproduced without permission.</p>
+    <h3>8. Governing Law</h3>
+    <p>These terms are governed by the laws of the State of South Dakota.</p>
+    <h3>9. Changes to These Terms</h3>
+    <p>We may update these Terms and Conditions from time to time. Continued use of our website or services after changes are posted constitutes acceptance of the updated terms.</p>
+    <h3>10. Contact Us</h3>
+    <p>Abide Audiology, LLC<br>Dr. Angela Seuser/Owner<br>321 3rd Ave S, Clear Lake, SD 57226<br>605-432-8016<br>hello@abideaudiologysd.com</p>
+  </div>
+</div>
+
+<!-- SMS Terms of Use -->
+<div class="legal-modal-overlay" id="modal-sms">
+  <div class="legal-modal">
+    <button class="legal-close" onclick="this.closest('.legal-modal-overlay').classList.remove('active')">&times;</button>
+    <h2>SMS Terms of Use</h2>
+    <p>By "Opting In" to or using a "Text Message Service" (as defined below) from Abide Audiology, you accept these Terms &amp; Conditions.</p>
+    <p>This agreement is between you and Abide Audiology or one of its affiliates. All references to "Abide Audiology," "we," "our," or "us" refer to Abide Audiology LLC, 321 3rd Ave S, Clear Lake, SD 57226.</p>
+    <h3>Definitions</h3>
+    <p>"Opting In," "Opt In," and "Opt-In" refer to requesting, joining, agreeing to, enrolling in, signing up for, acknowledging, responding to, or otherwise consenting to receive one or more text messages.</p>
+    <p>"Text Message Service" includes any arrangement or situation in which we send one or more messages addressed to your mobile phone number, including text messages (such as SMS, MMS, or successor protocols or technologies).</p>
+    <h3>Consenting to Text Messaging</h3>
+    <p>By consenting to receive text messages from us, you agreed to these Text Messaging Terms and Conditions, as well as our terms and conditions and privacy policy, incorporated herein by reference.</p>
+    <h3>E-Sign Disclosure</h3>
+    <p>By agreeing to receive text messages, you also consent to the use of an electronic record to document your agreement. You may withdraw your consent to the use of the electronic record by replying STOP.</p>
+    <h3>Privacy Policy</h3>
+    <p>We respect your privacy. We only use information you provide through this service to transmit your mobile messages and respond to you. This includes, but isn't limited to, sharing information with platform providers, phone companies, and other vendors who assist us in the delivery of mobile messages. Mobile information will not be shared with third parties/affiliates for marketing/promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties. Nonetheless, we reserve the right always to disclose any information as necessary to satisfy any law, regulation or governmental request, to avoid liability, or to protect our rights or property.</p>
+    <h3>Costs of Text Messages</h3>
+    <p>We do not charge you for the messages you send and receive via this text message service. But message and data rates may apply, so depending on your plan with your wireless or other applicable provider, you may be charged by your carrier or other applicable provider.</p>
+    <h3>Frequency of Text Messages</h3>
+    <p>This Text Messaging Service is for conversational person-to-person communication between you and our employees. We may send you an initial message providing details about the service. After that, the number of text messages you receive will vary depending on how you use our services and whether you take steps to generate more text messages from us (such as by sending a HELP request).</p>
+    <h3>Opting Out of Text Messages</h3>
+    <p>If you no longer want to receive text messages, you may reply to any text message with STOP, QUIT, END, REVOKE, OPT OUT, CANCEL, or UNSUBSCRIBE. As a person-to-person communication service, opt-out requests are specific to each conversation between you and one of our employees and their associated phone number. After unsubscribing, we may send you confirmation of your opt-out via text message.</p>
+    <h3>Contact Us</h3>
+    <p>For support, hello@abideaudiologysd.com or 605-432-8016.</p>
+  </div>
+</div>
 
 <!-- JS -->
 <script>
@@ -709,6 +855,12 @@ const nav=document.getElementById('nav');
 hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');nav.classList.toggle('open')});
 nav.querySelectorAll('a').forEach(a=>{a.addEventListener('click',()=>{hamburger.classList.remove('active');nav.classList.remove('open')})});
 document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!hamburger.contains(e.target)){hamburger.classList.remove('active');nav.classList.remove('open')}});
+
+// Legal modals — close on overlay click or Escape
+document.querySelectorAll('.legal-modal-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('active')});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.legal-modal-overlay.active').forEach(o=>o.classList.remove('active'))});
 
 // FAQ accordion
 document.querySelectorAll('.faq-q').forEach(q=>{

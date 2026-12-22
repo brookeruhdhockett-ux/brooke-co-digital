@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Abide Audiology</title>
+<meta name="description" content="Hearing health tips, hearing aid care, and expert insights from Dr. Angela Seuser at Abide Audiology in Clear Lake, SD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --navy:#22333c;
+  --navy-dark:#22333c;
+  --navy-deep:#22333c;
+  --cream:#d8d2c4;
+  --cream-light:#d8d2c4;
+  --cream-page:#FAF8F5;
+  --caramel:#a07b5b;
+  --caramel-dark:#8a6849;
+  --taupe:#9f8e7a;
+  --taupe-light:#9f8e7a;
+  --tan:#d8d2c4;
+  --gray-cool:#bebebd;
+  --gray-light:#bebebd;
+  --charcoal:#22333c;
+  --text:#445251;
+  --text-lt:#9f8e7a;
+  --white:#FFFFFF;
+  --radius:14px;
+  --radius-lg:20px;
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+
+body{
+  font-family:'Nunito Sans',sans-serif;font-weight:400;
+  color:var(--charcoal);background:var(--cream-page);line-height:1.7;
+  font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.2;color:var(--charcoal)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.stagger .reveal:nth-child(2){transition-delay:.08s}
+.stagger .reveal:nth-child(3){transition-delay:.14s}
+.stagger .reveal:nth-child(4){transition-delay:.2s}
+.stagger .reveal:nth-child(5){transition-delay:.26s}
+.stagger .reveal:nth-child(6){transition-delay:.32s}
+
+/* header */
+.top-bar-wrap{position:fixed;top:0;left:0;right:0;z-index:101}
+header{
+  position:relative;
+  background:rgba(34,51,60,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(232,224,212,.08);transition:box-shadow .3s;
+}
+.top-bar-wrap.scrolled{box-shadow:0 2px 24px rgba(0,0,0,.15)}
+.header-inner{
+  max-width:1080px;margin:0 auto;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;height:110px;
+}
+.logo img{height:100px;width:auto;border-radius:16px;padding:0;object-fit:contain}
+nav{display:flex;align-items:center;gap:28px}
+nav a{font-size:.82rem;font-weight:400;letter-spacing:.03em;color:var(--tan);transition:color .25s}
+nav a:hover{color:var(--cream)}
+nav a.active{color:var(--cream)}
+.nav-cta{
+  background:var(--caramel);color:var(--white) !important;padding:10px 24px;
+  border-radius:50px;font-weight:600;font-size:.78rem;letter-spacing:.05em;
+  transition:background .25s,transform .2s;text-transform:uppercase;
+}
+.nav-cta:hover{background:var(--caramel-dark);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;z-index:110}
+.hamburger span{display:block;width:24px;height:2px;background:var(--cream);border-radius:2px;transition:transform .3s,opacity .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:768px){
+  .hamburger{display:flex}
+  .header-inner{height:70px}
+  .logo img{height:55px}
+  nav{
+    position:fixed;top:0;right:-100%;width:78%;max-width:320px;height:100vh;
+    flex-direction:column;justify-content:center;gap:28px;
+    background:var(--navy-deep);padding:40px;
+    transition:right .35s ease;box-shadow:-8px 0 40px rgba(0,0,0,.2);
+  }
+  nav.open{right:0}
+  nav a{font-size:1.1rem;color:var(--cream)}
+}
+
+/* top bar */
+.top-bar{
+  background:var(--navy-deep);text-align:center;padding:6px 24px;
+  font-size:.75rem;color:var(--tan);letter-spacing:.02em;
+  border-bottom:1px solid rgba(232,224,212,.06);
+}
+.top-bar a{color:var(--cream);font-weight:500;margin:0 10px}
+.top-bar a:hover{color:var(--caramel)}
+.top-bar span{margin:0 6px;opacity:.4}
+
+/* page hero */
+.page-hero{
+  padding:160px 24px 80px;text-align:center;background:var(--navy);position:relative;overflow:hidden;
+}
+.page-hero::before{
+  content:'';position:absolute;top:-20%;right:-10%;width:50vw;height:50vw;
+  border-radius:50%;background:radial-gradient(circle,rgba(160,123,91,.07) 0%,transparent 70%);pointer-events:none;
+}
+.page-hero .section-label{font-size:.72rem;font-weight:600;letter-spacing:.2em;color:var(--caramel);text-transform:uppercase;margin-bottom:14px}
+.page-hero h1{font-size:clamp(2rem,5vw,3.2rem);color:var(--cream);margin-bottom:14px}
+.page-hero h1 em{font-style:italic;color:var(--caramel)}
+.page-hero p{font-size:.95rem;color:var(--tan);max-width:480px;margin:0 auto}
+@media(max-width:768px){.page-hero{padding:120px 24px 60px}}
+
+/* blog grid */
+.blog-section{padding:80px 0}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.blog-card{
+  background:var(--white);border-radius:var(--radius-lg);overflow:hidden;
+  border:1px solid rgba(160,123,91,.08);
+  transition:transform .35s ease,box-shadow .35s;display:flex;flex-direction:column;
+}
+.blog-card:hover{transform:translateY(-6px);box-shadow:0 14px 44px rgba(34,51,60,.08)}
+.blog-card-img{
+  width:100%;height:200px;background:var(--cream-light);
+  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+}
+.blog-card-img-placeholder{
+  width:100%;height:100%;background:linear-gradient(135deg,var(--navy) 0%,rgba(34,51,60,.7) 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.blog-card-img-placeholder svg{width:40px;height:40px;opacity:.25}
+.blog-card-body{padding:28px 24px;flex:1;display:flex;flex-direction:column}
+.blog-tag{
+  display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--caramel);background:rgba(160,123,91,.1);padding:4px 12px;border-radius:30px;
+  margin-bottom:14px;width:fit-content;
+}
+.blog-card h3{font-size:1.1rem;color:var(--charcoal);margin-bottom:10px;line-height:1.3}
+.blog-card p{font-size:.85rem;color:var(--text);line-height:1.75;flex:1}
+.blog-card-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:20px;padding-top:16px;border-top:1px solid rgba(160,123,91,.08);
+}
+.blog-date{font-size:.75rem;color:var(--text-lt)}
+.read-more{
+  font-size:.78rem;font-weight:700;color:var(--caramel);letter-spacing:.04em;
+  transition:color .2s;display:flex;align-items:center;gap:5px;
+}
+.read-more:hover{color:var(--caramel-dark)}
+.read-more svg{width:14px;height:14px;transition:transform .2s}
+.read-more:hover svg{transform:translateX(3px)}
+
+@media(max-width:900px){.blog-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.blog-grid{grid-template-columns:1fr}}
+
+/* cta banner */
+.blog-cta{background:var(--navy);padding:72px 0;text-align:center}
+.blog-cta h2{color:var(--cream);font-size:clamp(1.5rem,3.5vw,2.1rem);margin-bottom:12px}
+.blog-cta p{color:var(--tan);font-size:.95rem;margin-bottom:28px}
+.btn{
+  display:inline-block;padding:14px 34px;border-radius:50px;
+  font-family:'Nunito Sans',sans-serif;font-weight:600;font-size:.85rem;
+  letter-spacing:.05em;transition:all .3s ease;cursor:pointer;border:none;text-transform:uppercase;
+}
+.btn-primary{background:var(--caramel);color:var(--white)}
+.btn-primary:hover{background:var(--caramel-dark);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.15)}
+
+/* footer */
+footer{background:var(--navy-deep);border-top:1px solid rgba(232,224,212,.05);padding:28px 0;text-align:center}
+footer p{font-size:.76rem;color:rgba(232,224,212,.3);line-height:1.8}
+footer .footer-bottom{display:flex;flex-direction:column;align-items:center;gap:16px}
+footer .footer-tagline{font-size:.88rem;color:var(--tan);font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500}
+.social-links{display:flex;gap:16px;justify-content:center;margin-top:18px}
+.social-links a{
+  display:flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(232,224,212,.08);border:1px solid rgba(232,224,212,.08);
+  transition:background .25s,transform .2s;
+}
+.social-links a:hover{background:var(--caramel);transform:translateY(-2px)}
+.social-links a svg{width:18px;height:18px;fill:var(--cream)}
+footer .footer-legal{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+footer .footer-legal a{font-size:.72rem;color:rgba(232,224,212,.4);cursor:pointer;transition:color .2s}
+footer .footer-legal a:hover{color:var(--cream)}
+
+/* legal modals */
+.legal-modal-overlay{
+  display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:24px;
+}
+.legal-modal-overlay.active{display:flex}
+.legal-modal{
+  background:var(--cream-page);border-radius:var(--radius-lg);max-width:700px;width:100%;
+  max-height:85vh;overflow-y:auto;padding:48px 40px;position:relative;
+}
+.legal-modal h2{font-size:1.6rem;color:var(--charcoal);margin-bottom:6px}
+.legal-modal p{font-size:.88rem;color:var(--text);line-height:1.85;margin-bottom:12px}
+.legal-close{
+  position:absolute;top:16px;right:20px;width:36px;height:36px;
+  border-radius:50%;border:none;background:var(--cream);cursor:pointer;
+  font-size:1.2rem;color:var(--charcoal);display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.legal-close:hover{background:var(--caramel);color:var(--white)}
+@media(max-width:600px){.legal-modal{padding:32px 20px}}
+</style>
+</head>
+<body>
+
+<!-- HEADER WRAP -->
+<div class="top-bar-wrap" id="header">
+<div class="top-bar">
+  <a href="https://maps.google.com/?q=321+3rd+Ave+S+Clear+Lake+SD">321 3rd Ave S, Clear Lake, SD</a>
+  <span>|</span>
+  <a href="tel:+16054328016">(605) 432-8016</a>
+</div>
+<header>
+  <div class="header-inner">
+    <a href="abide-audiology.html" class="logo"><img src="abide-logo.jpg" alt="Abide Audiology"></a>
+    <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+    <nav id="nav">
+      <a href="abide-audiology.html#about">About</a>
+      <a href="abide-audiology.html#services">Services</a>
+      <a href="abide-audiology.html#process">What to Expect</a>
+      <a href="abide-audiology-blog.html" class="active">Blog</a>
+      <a href="abide-audiology.html#faq">FAQ</a>
+      <a href="abide-audiology.html#contact" class="nav-cta">Schedule a Visit</a>
+    </nav>
+  </div>
+</header>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <p class="section-label reveal">Hearing Health</p>
+  <h1 class="reveal">Our <em>Blog</em></h1>
+  <p class="reveal">Tips, insights, and expert advice from Dr. Angela Seuser on hearing health, hearing aids, and living well with better hearing.</p>
+</section>
+
+<!-- BLOG POSTS -->
+<section class="blog-section">
+  <div class="container">
+    <div class="blog-grid stagger">
+
+      <article class="blog-card reveal">
+        <div class="blog-card-img">
+          <div class="blog-card-img-placeholder">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          </div>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag">Hearing Health</span>
+          <h3>5 Signs You Might Be Losing Your Hearing (And What to Do About It)</h3>
+          <p>Hearing loss often develops gradually, making it easy to miss the early signs. Here's what to look for — and when to come in for an evaluation.</p>
+          <div class="blog-card-meta">
+            <span class="blog-date">Coming Soon</span>
+            <span class="read-more">Read More <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card reveal">
+        <div class="blog-card-img">
+          <div class="blog-card-img-placeholder">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+          </div>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag">Hearing Aids</span>
+          <h3>How to Care for Your Hearing Aids: A Simple Daily Routine</h3>
+          <p>Proper maintenance keeps your devices working their best and extends their life. Follow these easy steps to protect your investment.</p>
+          <div class="blog-card-meta">
+            <span class="blog-date">Coming Soon</span>
+            <span class="read-more">Read More <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card reveal">
+        <div class="blog-card-img">
+          <div class="blog-card-img-placeholder">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          </div>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag">Family</span>
+          <h3>How to Talk to a Loved One About Getting Their Hearing Checked</h3>
+          <p>It can be hard to bring up hearing loss with someone you love. Here's a gentle, practical guide to starting that conversation with care.</p>
+          <div class="blog-card-meta">
+            <span class="blog-date">Coming Soon</span>
+            <span class="read-more">Read More <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card reveal">
+        <div class="blog-card-img">
+          <div class="blog-card-img-placeholder">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+          </div>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag">What to Expect</span>
+          <h3>Your First Hearing Evaluation: Everything You Need to Know</h3>
+          <p>Nervous about your first visit? Here's exactly what happens during a hearing evaluation at Abide Audiology — no surprises.</p>
+          <div class="blog-card-meta">
+            <span class="blog-date">Coming Soon</span>
+            <span class="read-more">Read More <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card reveal">
+        <div class="blog-card-img">
+          <div class="blog-card-img-placeholder">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+          </div>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag">Prevention</span>
+          <h3>Noise-Induced Hearing Loss: How to Protect Your Hearing Every Day</h3>
+          <p>Concerts, power tools, earbuds — everyday noise adds up. Learn how to protect the hearing you have and when it's already too loud.</p>
+          <div class="blog-card-meta">
+            <span class="blog-date">Coming Soon</span>
+            <span class="read-more">Read More <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card reveal">
+        <div class="blog-card-img">
+          <div class="blog-card-img-placeholder">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c4.86-2.34 8-7 8-11.5C20 5.81 16.19 2 11.5 2zm1 14.5h-2v-2h2v2zm0-4h-2c0-3.25 3-3 3-5 0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z"/></svg>
+          </div>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag">FAQ</span>
+          <h3>Does Insurance Cover Hearing Aids? Here's What to Know</h3>
+          <p>Coverage varies widely, and the fine print can be confusing. We break down what most insurance plans cover — and what your options are if they don't.</p>
+          <div class="blog-card-meta">
+            <span class="blog-date">Coming Soon</span>
+            <span class="read-more">Read More <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg></span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="blog-cta">
+  <div class="container">
+    <h2 class="reveal">Ready to Take the First Step?</h2>
+    <p class="reveal">Schedule a hearing evaluation with Dr. Seuser in Clear Lake, SD.</p>
+    <a href="abide-audiology.html#contact" class="btn btn-primary reveal">Book an Appointment</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <p class="footer-tagline">Hearing care rooted in faith, expertise, and genuine connection.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.97.24 2.43.403a4.08 4.08 0 011.47.96c.458.458.78.92.96 1.47.163.46.35 1.26.403 2.43.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.403 2.43a4.08 4.08 0 01-.96 1.47 4.08 4.08 0 01-1.47.96c-.46.163-1.26.35-2.43.403-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.43-.403a4.08 4.08 0 01-1.47-.96 4.08 4.08 0 01-.96-1.47c-.163-.46-.35-1.26-.403-2.43C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.054-1.17.24-1.97.403-2.43a4.08 4.08 0 01.96-1.47 4.08 4.08 0 011.47-.96c.46-.163 1.26-.35 2.43-.403C8.416 2.175 8.796 2.163 12 2.163M12 0C8.741 0 8.333.014 7.053.072 5.775.13 4.902.333 4.14.63a6.21 6.21 0 00-2.24 1.46A6.21 6.21 0 00.44 4.33C.166 5.09-.038 5.96.014 7.24.07 8.52.014 8.928.014 12.187s.014 3.668.072 4.948c.058 1.277.26 2.15.558 2.912a6.21 6.21 0 001.46 2.24 6.21 6.21 0 002.24 1.46c.76.297 1.634.5 2.912.558C8.52 23.986 8.928 24 12 24s3.48-.014 4.76-.072c1.277-.058 2.15-.26 2.912-.558a6.21 6.21 0 002.24-1.46 6.21 6.21 0 001.46-2.24c.297-.76.5-1.634.558-2.912.058-1.28.072-1.688.072-4.948s-.014-3.668-.072-4.948c-.058-1.277-.26-2.15-.558-2.912a6.21 6.21 0 00-1.46-2.24A6.21 6.21 0 0019.67.63C18.91.333 18.037.13 16.76.072 15.48.014 15.072 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      </div>
+      <p>&copy; 2026 Abide Audiology &middot; All Rights Reserved</p>
+      <div class="footer-legal">
+        <a onclick="document.getElementById('modal-privacy').classList.add('active')">Privacy Policy</a>
+        <a onclick="document.getElementById('modal-terms').classList.add('active')">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- PRIVACY MODAL (placeholder) -->
+<div class="legal-modal-overlay" id="modal-privacy">
+  <div class="legal-modal">
+    <button class="legal-close" onclick="this.closest('.legal-modal-overlay').classList.remove('active')">&times;</button>
+    <h2>Privacy Policy</h2>
+    <p>Please see our full Privacy Policy on the main site.</p>
+  </div>
+</div>
+
+<!-- TERMS MODAL (placeholder) -->
+<div class="legal-modal-overlay" id="modal-terms">
+  <div class="legal-modal">
+    <button class="legal-close" onclick="this.closest('.legal-modal-overlay').classList.remove('active')">&times;</button>
+    <h2>Terms &amp; Conditions</h2>
+    <p>Please see our full Terms &amp; Conditions on the main site.</p>
+  </div>
+</div>
+
+<!-- DearDoc Blog Embed -->
+<div id="deardoc-blog"></div>
+
+<!-- JS -->
+<script>
+// Reveal
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(el=>observer.observe(el));
+
+// Header scroll
+const headerWrap=document.getElementById('header');
+window.addEventListener('scroll',()=>{headerWrap.classList.toggle('scrolled',window.scrollY>20)},{passive:true});
+
+// Mobile menu
+const hamburger=document.getElementById('hamburger');
+const nav=document.getElementById('nav');
+hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');nav.classList.toggle('open')});
+nav.querySelectorAll('a').forEach(a=>{a.addEventListener('click',()=>{hamburger.classList.remove('active');nav.classList.remove('open')})});
+document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!hamburger.contains(e.target)){hamburger.classList.remove('active');nav.classList.remove('open')}});
+
+// Legal modals
+document.querySelectorAll('.legal-modal-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('active')});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.legal-modal-overlay.active').forEach(o=>o.classList.remove('active'))});
+</script>
+</body>
+</html>
